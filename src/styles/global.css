@@ -11,28 +11,28 @@
 
 @theme {
 	--font-sans: 'Manrope Variable', 'Avenir Next', 'Segoe UI', sans-serif;
-	--color-background: #faf8f5;
-	--color-warm: #f2e5dc;
-	--color-primary: #171717;
-	--color-secondary: #5e5955;
-	--color-accent: #c69a72;
-	--color-accent-strong: #966037;
-	--color-career: #4c875d;
-	--color-border: #dcd1c8;
-	--color-surface: #f0eeeb;
+	--color-background: #f8f3e9;
+	--color-warm: #e2fd86;
+	--color-primary: #2c2c2c;
+	--color-secondary: #5c564e;
+	--color-accent: #e2fd86;
+	--color-accent-strong: #2c2c2c;
+	--color-career: #242424;
+	--color-border: #e6dcce;
+	--color-surface: #f1e9dc;
 	--color-white: #ffffff;
 }
 
 :root {
-	--background: #faf8f5;
-	--background-warm: #f2e5dc;
-	--text-primary: #171717;
-	--text-secondary: #5e5955;
-	--accent: #c69a72;
-	--accent-strong: #966037;
-	--career: #4c875d;
-	--border: #dcd1c8;
-	--surface: #f0eeeb;
+	--background: #f8f3e9;
+	--background-warm: #e2fd86;
+	--text-primary: #2c2c2c;
+	--text-secondary: #5c564e;
+	--accent: #e2fd86;
+	--accent-strong: #2c2c2c;
+	--career: #242424;
+	--border: #e6dcce;
+	--surface: #f1e9dc;
 	--white: #ffffff;
 	--content-max: 80rem;
 	--page-padding: 1.5rem;

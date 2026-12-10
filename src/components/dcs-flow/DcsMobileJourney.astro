@@ -190,7 +190,7 @@ const { intro, research, interviews, prototype } = dcsFlowData.mobileChapter;
 						src={`${base}/${interviews.meetImage}`}
 						alt={interviews.meetAlt}
 						width="1024"
-						height="768"
+						height="779"
 						loading="lazy"
 						decoding="async"
 						class="aspect-[4/3] w-full rounded-xl object-cover"
@@ -250,14 +250,14 @@ const { intro, research, interviews, prototype } = dcsFlowData.mobileChapter;
 			<!-- Mockup interactivo de dispositivo -->
 			<div class="flex justify-center lg:col-span-4">
 				<article
-					class="border-border w-full max-w-[20.5rem] rounded-[2.4rem] border-4 bg-[#171717] p-3 shadow-xl"
+					class="border-border w-full max-w-[20.5rem] rounded-[2.4rem] border-4 bg-primary p-3 shadow-xl"
 					aria-label="Prototipo interactivo representativo de Check-in Mobile"
 					data-mobile-mock
 					data-initial-checked={prototype.mock.initialChecked}
 					data-total-pax={prototype.mock.totalPassengers}
 				>
-					<div class="overflow-hidden rounded-[1.85rem] bg-[#faf8f5]">
-						<header class="flex items-center justify-between bg-[#171717] px-4 py-3.5 text-white">
+					<div class="overflow-hidden rounded-[1.85rem] bg-background">
+						<header class="flex items-center justify-between bg-primary px-4 py-3.5 text-white">
 							<div class="flex items-center gap-2">
 								<span class="text-accent"><DcsIcon name="flight" size={18} /></span>
 								<strong class="text-sm font-extrabold tracking-tight">{prototype.mock.flightCode}</strong>

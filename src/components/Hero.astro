@@ -58,11 +58,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <style>
 	.hero-visual {
+		position: relative;
 		display: block;
 		aspect-ratio: 4 / 3;
 		min-height: 20rem;
 		width: 100%;
 		overflow: hidden;
+	}
+
+	.hero-visual::after {
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(circle at 50% 58%, transparent 0%, rgb(226 253 134 / 35%) 28%, #e2fd86 68%);
+		content: '';
+		pointer-events: none;
 	}
 
 	.hero-visual video {
@@ -85,7 +94,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		.hero-visual::after {
 			position: absolute;
         inset: 0;
-        background: radial-gradient(transparent 0%, #faf8f5 78%);
+        background: radial-gradient(transparent 0%, #e2fd86 78%);
         background-position: right;
         content: "";
         opacity: 1 !important;

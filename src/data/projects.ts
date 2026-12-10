@@ -18,6 +18,7 @@ export interface Project {
 	tags?: string[];
 	expandable?: boolean;
 	backgroundImage: string;
+	cardImage?: string;
 	backgroundPosition?: string;
 	status: ProjectStatus;
 	statusLabel: string;
@@ -40,30 +41,12 @@ export const projects: Project[] = [
 		],
 		tags: ['Product Design', 'UX Research', 'Architecture'],
 		backgroundImage: 'projects/dcs-flow/dcs-hero-hall.webp',
+		cardImage: 'projects/dcs-flow/dcs-hero-hall-card.webp',
 		backgroundPosition: 'center center',
 		status: 'published',
 		statusLabel: 'Caso publicado',
 		href: 'proyectos/dcs-flow',
 		featured: true,
-	},
-	{
-		id: 'espera-valor-title',
-		slug: 'espera-que-genera-valor',
-		title: 'La espera que genera valor',
-		category: 'Phygital · Experiencia en puerta',
-		filterCategory: 'Research',
-		description:
-			'Experimento en la fila de embarque: la espera pasa de tiempo muerto a un juego breve, medido con pasajeros reales y con tracción para convertirse en canal.',
-		metrics: [
-			{ value: '+52', label: 'NPS en puerta' },
-			{ value: '88%', label: 'Satisfacción' },
-		],
-		tags: ['Product Design', 'Service Design', 'Research'],
-		backgroundImage: 'projects/dcs-flow/dcs-boarding-hall.webp',
-		backgroundPosition: 'center center',
-		status: 'published',
-		statusLabel: 'Caso publicado',
-		href: 'proyectos/espera-que-genera-valor',
 	},
 	{
 		id: 'espera-valor-2-title',
@@ -79,6 +62,7 @@ export const projects: Project[] = [
 		],
 		tags: ['UX Research', 'Field Research'],
 		backgroundImage: 'projects/espera-valor-2/hero.jpg',
+		cardImage: 'projects/espera-valor-2/hero-card.webp',
 		backgroundPosition: 'center center',
 		status: 'published',
 		statusLabel: 'Caso publicado',
@@ -98,6 +82,7 @@ export const projects: Project[] = [
 		],
 		tags: ['Service Design', 'Research'],
 		backgroundImage: 'projects/delivery-point/hero-gate.jpg',
+		cardImage: 'projects/delivery-point/hero-gate-card.webp',
 		backgroundPosition: 'center center',
 		status: 'published',
 		statusLabel: 'Caso publicado',
@@ -116,41 +101,7 @@ export const projects: Project[] = [
 			{ value: '+18%', label: 'Conversión' },
 		],
 		backgroundImage: 'images/booking-bg.webp',
-		backgroundPosition: 'right center',
-		status: 'coming-soon',
-		statusLabel: 'Caso en preparación',
-	},
-	{
-		id: 'aa2000-title',
-		slug: 'aa2000-fast-pass-delivery-point',
-		title: 'AA2000: Fast Pass',
-		category: 'Phygital · Field Research',
-		filterCategory: 'Research',
-		description:
-			'Co-creación de productos digitales híbridos para terminales aeroportuarias mediante observación en campo y pruebas de usabilidad.',
-		metrics: [
-			{ value: '−62%', label: 'Tiempo de fila' },
-			{ value: '+41%', label: 'Uso del servicio' },
-		],
-		tags: ['Product Design', 'Service Design', 'Research'],
-		backgroundImage: 'images/aa2000-bg.webp',
-		backgroundPosition: 'right center',
-		status: 'coming-soon',
-		statusLabel: 'Caso en preparación',
-	},
-	{
-		id: 'kiu-design-system-title',
-		slug: 'kiu-design-system-multi-vertical',
-		title: 'KIU Design System Multi-Vertical',
-		category: 'Design Ops · Escalabilidad',
-		filterCategory: 'Design Systems',
-		description:
-			'Arquitectura de componentes y jerarquía visual unificada para verticales de Booking, Payments y Cargo en células ágiles.',
-		metrics: [
-			{ value: '−48%', label: 'Tiempo de diseño' },
-			{ value: '+3×', label: 'Entrega de features' },
-		],
-		backgroundImage: 'images/design-system-bg.webp',
+		cardImage: 'images/booking-bg-card.webp',
 		backgroundPosition: 'right center',
 		status: 'coming-soon',
 		statusLabel: 'Caso en preparación',

@@ -19,11 +19,11 @@ const navigation = [
 			aria-label="Walter Martínez, volver al inicio"
 		>
 			<img
-				src={`${base}/images/wm-logo.svg`}
+				src={`${base}/images/wm-logo.png`}
 				alt=""
-				width="246"
-				height="78"
-				class="h-auto w-14 sm:w-16"
+				width="163"
+				height="49"
+				class="h-auto w-[4.5rem] sm:w-20"
 				aria-hidden="true"
 			/>
 			<span class="text-primary text-[0.78rem] font-extrabold leading-[0.95] uppercase tracking-[0.02em]">
@@ -46,11 +46,11 @@ const navigation = [
 		</nav>
 
 		<div class="col-start-10 col-span-3 hidden justify-end lg:flex">
-			<button
-				type="button"
-				class="border-secondary/55 text-secondary flex min-h-12 cursor-not-allowed items-center gap-3 rounded-xl border px-5 text-sm font-semibold opacity-70"
-				disabled
-				aria-describedby="cv-status"
+			<a
+				class="border-secondary/55 text-secondary hover:border-secondary hover:bg-secondary/5 focus-ring flex min-h-12 items-center gap-3 rounded-xl border px-5 text-sm font-semibold transition-colors"
+				href="https://drive.google.com/file/d/11T-_-pTJuYNUgIjFCzHDVNDWqaxOHrFE/view"
+				target="_blank"
+				rel="noopener noreferrer"
 			>
 				Descargar CV
 				<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -58,8 +58,7 @@ const navigation = [
 					<path d="m7 10 5 5 5-5" />
 					<path d="M5 21h14" />
 				</svg>
-			</button>
-			<span id="cv-status" class="sr-only">El archivo del CV todavía no está disponible.</span>
+			</a>
 		</div>
 
 		<details class="mobile-menu col-start-2 justify-self-end lg:hidden">
