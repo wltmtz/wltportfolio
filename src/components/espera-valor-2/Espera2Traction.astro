@@ -1,0 +1,148 @@
+---
+import { esperaValor2Data } from '../../data/espera-valor-2';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { traction } = esperaValor2Data;
+---
+
+<section class="bg-background border-border border-t py-20 sm:py-24 lg:py-32" aria-labelledby="espera2-traction-title">
+	<div class="site-container">
+		<header class="max-w-[46rem]">
+			<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+				{traction.eyebrow}
+			</p>
+			<h2
+				id="espera2-traction-title"
+				class="text-primary mt-3 text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[0.98] font-extrabold tracking-[-0.055em]"
+			>
+				{traction.title}
+			</h2>
+			<p class="text-secondary mt-5 text-lg leading-relaxed">{traction.lead}</p>
+		</header>
+
+		<dl class="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+			{
+				traction.metrics.map((metric) => (
+					<div>
+						<dd class="text-primary text-[clamp(2.2rem,3.6vw,3rem)] leading-none font-extrabold tracking-[-0.05em]">
+							{metric.value}
+						</dd>
+						<dt class="text-secondary mt-2 max-w-[24ch] text-sm leading-snug font-medium sm:text-base">{metric.label}</dt>
+					</div>
+				))
+			}
+		</dl>
+		<p class="text-secondary mt-6 text-xs leading-relaxed sm:text-sm">{traction.note}</p>
+
+		<div class="bg-primary mt-8 flex flex-col gap-2 rounded-[1.5rem] px-6 py-6 sm:flex-row sm:items-center sm:gap-8 sm:px-8">
+			<p class="text-accent text-[clamp(2.4rem,4vw,3.2rem)] leading-none font-extrabold tracking-[-0.05em]">
+				{traction.nps.value}
+			</p>
+			<p class="max-w-[36ch] text-base leading-relaxed text-white/80">{traction.nps.text}</p>
+		</div>
+
+		<figure class="border-border mt-8 overflow-hidden rounded-[1.75rem] border">
+			<img
+				src={`${base}/${traction.image}`}
+				alt={traction.imageAlt}
+				width="960"
+				height="540"
+				loading="lazy"
+				decoding="async"
+				class="w-full object-cover"
+			/>
+		</figure>
+
+		<div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
+			{
+				traction.bars.map((bar) => (
+					<div>
+						<div
+							class="bg-surface flex h-4 overflow-hidden rounded-md"
+							role="img"
+							aria-label={bar.parts.map((part) => `${part.display} ${part.label}`).join(', ')}
+						>
+							{
+								bar.parts.map((part, index) => (
+									<span
+										class:list={['block h-full shrink-0', index === 0 ? 'bg-accent' : 'bg-border']}
+										style={`width: ${part.value}%`}
+									/>
+								))
+							}
+							{bar.parts.length === 1 && <span class="bg-border block h-full flex-1" aria-hidden="true" />}
+						</div>
+						<ul class="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+							{
+								bar.parts.map((part) => (
+									<li>
+										<p class="text-primary text-[clamp(1.8rem,3vw,2.4rem)] leading-none font-extrabold tracking-[-0.045em]">
+											{part.display}
+										</p>
+										<p class="text-secondary mt-2 max-w-[16ch] text-sm leading-snug">{part.label}</p>
+									</li>
+								))
+							}
+						</ul>
+					</div>
+				))
+			}
+		</div>
+
+		<div class="mt-14">
+			<h3 class="text-primary text-2xl font-extrabold tracking-[-0.04em]">{traction.positiveTitle}</h3>
+			<ul class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+				{
+					traction.positive.map((item) => (
+						<li class="bg-career/12 rounded-2xl p-5">
+							<blockquote>
+								<p class="text-primary text-base leading-relaxed font-bold">“{item.quote}”</p>
+								<footer class="text-secondary mt-3 text-sm">{item.who}</footer>
+							</blockquote>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<div class="mt-12">
+			<h3 class="text-primary text-2xl font-extrabold tracking-[-0.04em]">{traction.negativeTitle}</h3>
+			<ul class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+				{
+					traction.negative.map((item) => (
+						<li class="bg-warm rounded-2xl p-5">
+							<blockquote>
+								<p class="text-primary text-base leading-relaxed font-bold">“{item.quote}”</p>
+								<footer class="text-secondary mt-3 text-sm">{item.who}</footer>
+							</blockquote>
+						</li>
+					))
+				}
+			</ul>
+			<p class="text-secondary mt-5 text-base leading-relaxed">{traction.negativeNote}</p>
+		</div>
+
+		<div class="mt-12">
+			<h3 class="text-primary text-2xl font-extrabold tracking-[-0.04em]">{traction.constructiveTitle}</h3>
+			<div class="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
+				<blockquote class="border-border rounded-2xl border bg-white p-5">
+					<p class="text-primary text-base leading-relaxed font-bold">“{traction.constructive[0].quote}”</p>
+					<footer class="text-secondary mt-3 text-sm">{traction.constructive[0].who}</footer>
+				</blockquote>
+				<ul class="flex flex-col gap-4">
+					{
+						traction.constructive.slice(1).map((item) => (
+							<li class="border-border rounded-2xl border bg-white p-5">
+								<blockquote>
+									<p class="text-primary text-base leading-relaxed font-bold">“{item.quote}”</p>
+									<footer class="text-secondary mt-3 text-sm">{item.who}</footer>
+								</blockquote>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+			<p class="text-secondary mt-5 text-base leading-relaxed">{traction.constructiveNote}</p>
+		</div>
+	</div>
+</section>

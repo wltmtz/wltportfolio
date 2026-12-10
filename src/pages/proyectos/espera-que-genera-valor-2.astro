@@ -1,0 +1,51 @@
+---
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import Espera2Context from '../../components/espera-valor-2/Espera2Context.astro';
+import Espera2Field from '../../components/espera-valor-2/Espera2Field.astro';
+import Espera2Hero from '../../components/espera-valor-2/Espera2Hero.astro';
+import Espera2Learning from '../../components/espera-valor-2/Espera2Learning.astro';
+import Espera2Scale from '../../components/espera-valor-2/Espera2Scale.astro';
+import Espera2Traction from '../../components/espera-valor-2/Espera2Traction.astro';
+import { esperaValor2Data } from '../../data/espera-valor-2';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title={esperaValor2Data.seo.title} description={esperaValor2Data.seo.description}>
+	<Header />
+	<main id="main-content">
+		<Espera2Hero />
+		<Espera2Context />
+		<Espera2Field />
+		<Espera2Learning />
+		<Espera2Traction />
+		<Espera2Scale />
+
+		<nav class="bg-surface border-border border-t py-10" aria-label="Navegación del caso">
+			<div class="site-container flex flex-wrap items-center justify-between gap-4">
+				<a
+					href={`${base}/proyectos`}
+					class="focus-ring border-border text-primary hover:border-primary inline-flex min-h-11 items-center gap-2.5 rounded-xl border bg-white px-5 py-2.5 text-sm font-bold transition-colors"
+				>
+					<span>← Todos los proyectos</span>
+				</a>
+				<a
+					href={`${base}/`}
+					class="focus-ring text-secondary hover:text-primary inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors"
+				>
+					<span>Volver al inicio</span>
+					<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M5 12h14" />
+						<path d="m13 6 6 6-6 6" />
+					</svg>
+				</a>
+			</div>
+		</nav>
+
+		<Contact />
+	</main>
+	<Footer />
+</BaseLayout>

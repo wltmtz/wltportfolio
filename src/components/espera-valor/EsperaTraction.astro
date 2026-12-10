@@ -1,0 +1,119 @@
+---
+import { esperaValorData } from '../../data/espera-valor';
+
+const { traction } = esperaValorData;
+
+const toneClass = {
+	positive: 'bg-career/12',
+	adjust: 'bg-warm',
+	product: 'border-border border bg-white',
+} as const;
+---
+
+<section class="bg-background border-border border-t py-20 sm:py-24 lg:py-32" aria-labelledby="espera-traction-title">
+	<div class="site-container">
+		<header class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+			<div class="lg:col-span-7">
+				<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+					{traction.eyebrow}
+				</p>
+				<h2
+					id="espera-traction-title"
+					class="text-primary mt-3 text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[0.98] font-extrabold tracking-[-0.055em]"
+				>
+					{traction.title}
+				</h2>
+			</div>
+			<p class="text-secondary text-lg leading-relaxed lg:col-span-5">{traction.lead}</p>
+		</header>
+
+		<dl class="border-border mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[1.5rem] border bg-border sm:grid-cols-4">
+			{
+				traction.metrics.map((metric) => (
+					<div class="bg-white px-5 py-6 sm:px-6 sm:py-8">
+						<dd class="text-primary text-[clamp(2rem,3.4vw,2.8rem)] leading-none font-extrabold tracking-[-0.05em]">
+							{metric.value}
+						</dd>
+						<dt class="text-secondary mt-2 text-sm font-medium">{metric.label}</dt>
+					</div>
+				))
+			}
+		</dl>
+
+		<div class="bg-primary mt-4 flex flex-col gap-2 rounded-[1.5rem] px-6 py-6 sm:flex-row sm:items-center sm:gap-8 sm:px-8">
+			<p class="text-accent text-[clamp(2.8rem,5vw,4rem)] leading-none font-extrabold tracking-[-0.06em]">
+				{traction.nps.value}
+				<span class="ml-2 align-middle text-lg font-bold tracking-normal text-white sm:text-xl">{traction.nps.label}</span>
+			</p>
+			<p class="max-w-[36ch] text-base leading-relaxed text-white/80">{traction.nps.text}</p>
+		</div>
+
+		<div class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+			{
+				traction.splits.map((split) => (
+					<article class="border-border rounded-[1.5rem] border bg-white p-6 sm:p-7">
+						<h3 class="text-primary text-lg font-extrabold tracking-[-0.03em]">{split.title}</h3>
+						<div
+							class="bg-surface mt-5 flex h-3 overflow-hidden rounded-full"
+							role="img"
+							aria-label={split.parts.map((part) => `${part.display} ${part.label}`).join(', ')}
+						>
+							{
+								split.parts.map((part, index) => (
+									<span
+										class:list={['block h-full shrink-0', index === 0 ? 'bg-primary' : 'bg-accent']}
+										style={`width: ${part.value}%`}
+									/>
+								))
+							}
+						</div>
+						<ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+							{
+								split.parts.map((part, index) => (
+									<li class="flex items-baseline gap-2">
+										<span
+											class:list={['h-2.5 w-2.5 rounded-full', index === 0 ? 'bg-primary' : 'bg-accent']}
+											aria-hidden="true"
+										/>
+										<span class="text-primary text-lg font-extrabold tracking-[-0.04em]">{part.display}</span>
+										<span class="text-secondary text-sm">{part.label}</span>
+									</li>
+								))
+							}
+						</ul>
+					</article>
+				))
+			}
+
+			<article class="border-border rounded-[1.5rem] border bg-white p-6 sm:p-7">
+				<h3 class="text-primary text-lg font-extrabold tracking-[-0.03em]">Sin explicación</h3>
+				<p class="text-primary mt-4 text-[clamp(2.4rem,4vw,3.2rem)] leading-none font-extrabold tracking-[-0.05em]">
+					{traction.completion.display}
+				</p>
+				<div class="bg-surface mt-5 h-3 overflow-hidden rounded-full" aria-hidden="true">
+					<span class="bg-career block h-full rounded-full" style={`width: ${traction.completion.value}%`}></span>
+				</div>
+				<p class="text-secondary mt-4 text-sm leading-relaxed sm:text-base">{traction.completion.label}</p>
+			</article>
+		</div>
+
+		<div class="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
+			{
+				traction.groups.map((group) => (
+					<section class:list={['rounded-[1.5rem] p-6 sm:p-7', toneClass[group.tone]]} aria-labelledby={`espera-${group.tone}`}>
+						<h3 id={`espera-${group.tone}`} class="text-primary text-lg font-extrabold tracking-[-0.03em]">
+							{group.title}
+						</h3>
+						<ul class="mt-4 space-y-3">
+							{
+								group.items.map((item) => (
+									<li class="text-primary text-sm leading-relaxed sm:text-base">{item}</li>
+								))
+							}
+						</ul>
+					</section>
+				))
+			}
+		</div>
+	</div>
+</section>

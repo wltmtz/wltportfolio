@@ -1,0 +1,54 @@
+---
+import { esperaValor2Data } from '../../data/espera-valor-2';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { field } = esperaValor2Data;
+---
+
+<section class="border-border border-t bg-white py-20 sm:py-24 lg:py-32" aria-labelledby="espera2-field-title">
+	<div class="site-container">
+		<header class="max-w-[48rem]">
+			<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+				{field.eyebrow}
+			</p>
+			<h2
+				id="espera2-field-title"
+				class="text-primary mt-3 text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[0.98] font-extrabold tracking-[-0.055em]"
+			>
+				{field.title}
+			</h2>
+			<p class="text-secondary mt-5 text-lg leading-relaxed">{field.lead}</p>
+		</header>
+
+		<figure class="border-border mt-10 overflow-hidden rounded-[1.75rem] border">
+			<img
+				src={`${base}/${field.image}`}
+				alt={field.imageAlt}
+				width="960"
+				height="540"
+				loading="lazy"
+				decoding="async"
+				class="w-full object-cover"
+			/>
+		</figure>
+
+		<div class="border-border mt-6 rounded-[1.5rem] border p-6 sm:p-8">
+			<p class="text-primary text-sm font-extrabold tracking-[0.08em] uppercase">{field.prototypeLabel}</p>
+			<div class="mt-3 space-y-3">
+				{field.prototype.map((paragraph) => <p class="text-secondary text-base leading-relaxed sm:text-lg">{paragraph}</p>)}
+			</div>
+		</div>
+
+		<ol class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
+			{
+				field.tests.map((test) => (
+					<li>
+						<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.12em] uppercase">{test.label}</p>
+						<h3 class="text-primary mt-2 text-lg font-extrabold tracking-[-0.03em]">{test.title}</h3>
+						<p class="text-secondary mt-2 text-sm leading-relaxed sm:text-base">{test.text}</p>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>

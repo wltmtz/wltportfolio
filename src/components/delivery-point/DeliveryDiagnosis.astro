@@ -1,0 +1,64 @@
+---
+import { deliveryPointData } from '../../data/delivery-point';
+
+const { diagnosis } = deliveryPointData;
+---
+
+<section class="border-border border-t bg-white py-20 sm:py-24 lg:py-32" aria-labelledby="delivery-diagnosis-title">
+	<div class="site-container">
+		<header class="max-w-[52rem]">
+			<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+				{diagnosis.eyebrow}
+			</p>
+			<h2
+				id="delivery-diagnosis-title"
+				class="text-primary mt-3 text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[0.98] font-extrabold tracking-[-0.055em]"
+			>
+				{diagnosis.title}
+			</h2>
+			<p class="text-secondary mt-5 max-w-[68ch] text-lg leading-relaxed">{diagnosis.lead}</p>
+		</header>
+
+		<div class="mt-12 flex flex-col gap-4 lg:mt-16">
+			{
+				diagnosis.cards.map((card) => (
+					<article class="border-border grid grid-cols-1 items-center gap-5 rounded-[1.75rem] border p-6 sm:p-8 lg:grid-cols-[minmax(0,1.1fr)_auto_minmax(0,0.9fr)] lg:gap-8">
+						<div>
+							<h3 class="text-primary text-lg font-extrabold tracking-[-0.03em] sm:text-xl">{card.title}</h3>
+							<p class="text-secondary mt-3 text-base leading-relaxed">{card.body}</p>
+						</div>
+						<span class="text-accent-strong hidden text-2xl font-bold lg:block" aria-hidden="true">
+							→
+						</span>
+						<p class="text-primary text-base leading-snug font-extrabold tracking-[-0.03em] sm:text-lg">
+							{card.implication}
+						</p>
+					</article>
+				))
+			}
+		</div>
+
+		<div class="mt-14 lg:mt-16">
+			<h3 class="text-primary text-[clamp(1.6rem,2.6vw,2rem)] leading-[1.05] font-extrabold tracking-[-0.04em]">
+				{diagnosis.lessonsTitle}
+			</h3>
+			<ul class="mt-6 flex flex-col gap-5">
+				{
+					diagnosis.lessons.map((lesson) => (
+						<li class="border-border flex gap-4 border-b pb-5 last:border-b-0 last:pb-0">
+							<span class="text-accent-strong mt-1 shrink-0" aria-hidden="true">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M5 12h14" />
+									<path d="m13 6 6 6-6 6" />
+								</svg>
+							</span>
+							<p class="text-secondary text-base leading-relaxed">
+								<strong class="text-primary font-extrabold">{lesson.title}:</strong> {lesson.text}
+							</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>

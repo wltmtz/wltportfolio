@@ -1,0 +1,51 @@
+---
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import EsperaField from '../../components/espera-valor/EsperaField.astro';
+import EsperaHero from '../../components/espera-valor/EsperaHero.astro';
+import EsperaLearning from '../../components/espera-valor/EsperaLearning.astro';
+import EsperaScale from '../../components/espera-valor/EsperaScale.astro';
+import EsperaTraction from '../../components/espera-valor/EsperaTraction.astro';
+import EsperaWhy from '../../components/espera-valor/EsperaWhy.astro';
+import { esperaValorData } from '../../data/espera-valor';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title={esperaValorData.seo.title} description={esperaValorData.seo.description}>
+	<Header />
+	<main id="main-content">
+		<EsperaHero />
+		<EsperaWhy />
+		<EsperaField />
+		<EsperaLearning />
+		<EsperaTraction />
+		<EsperaScale />
+
+		<nav class="bg-surface border-border border-t py-10" aria-label="Navegación del caso">
+			<div class="site-container flex flex-wrap items-center justify-between gap-4">
+				<a
+					href={`${base}/proyectos`}
+					class="focus-ring border-border text-primary hover:border-primary inline-flex min-h-11 items-center gap-2.5 rounded-xl border bg-white px-5 py-2.5 text-sm font-bold transition-colors"
+				>
+					<span>← Todos los proyectos</span>
+				</a>
+				<a
+					href={`${base}/`}
+					class="focus-ring text-secondary hover:text-primary inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors"
+				>
+					<span>Volver al inicio</span>
+					<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M5 12h14" />
+						<path d="m13 6 6 6-6 6" />
+					</svg>
+				</a>
+			</div>
+		</nav>
+
+		<Contact />
+	</main>
+	<Footer />
+</BaseLayout>

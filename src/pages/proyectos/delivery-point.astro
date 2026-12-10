@@ -1,0 +1,49 @@
+---
+import Contact from '../../components/Contact.astro';
+import DeliveryContext from '../../components/delivery-point/DeliveryContext.astro';
+import DeliveryDiagnosis from '../../components/delivery-point/DeliveryDiagnosis.astro';
+import DeliveryHero from '../../components/delivery-point/DeliveryHero.astro';
+import DeliveryResearch from '../../components/delivery-point/DeliveryResearch.astro';
+import DeliveryService from '../../components/delivery-point/DeliveryService.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { deliveryPointData } from '../../data/delivery-point';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title={deliveryPointData.seo.title} description={deliveryPointData.seo.description}>
+	<Header />
+	<main id="main-content">
+		<DeliveryHero />
+		<DeliveryContext />
+		<DeliveryResearch />
+		<DeliveryService />
+		<DeliveryDiagnosis />
+
+		<nav class="bg-surface border-border border-t py-10" aria-label="Navegación del caso">
+			<div class="site-container flex flex-wrap items-center justify-between gap-4">
+				<a
+					href={`${base}/proyectos`}
+					class="focus-ring border-border text-primary hover:border-primary inline-flex min-h-11 items-center gap-2.5 rounded-xl border bg-white px-5 py-2.5 text-sm font-bold transition-colors"
+				>
+					<span>← Todos los proyectos</span>
+				</a>
+				<a
+					href={`${base}/`}
+					class="focus-ring text-secondary hover:text-primary inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors"
+				>
+					<span>Volver al inicio</span>
+					<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M5 12h14" />
+						<path d="m13 6 6 6-6 6" />
+					</svg>
+				</a>
+			</div>
+		</nav>
+
+		<Contact />
+	</main>
+	<Footer />
+</BaseLayout>

@@ -1,0 +1,44 @@
+---
+import { esperaValorData } from '../../data/espera-valor';
+
+const { field } = esperaValorData;
+---
+
+<section class="border-border border-t bg-white py-20 sm:py-24 lg:py-32" aria-labelledby="espera-field-title">
+	<div class="site-container">
+		<header class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+			<div class="lg:col-span-6">
+				<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+					{field.eyebrow}
+				</p>
+				<h2
+					id="espera-field-title"
+					class="text-primary mt-3 text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[0.98] font-extrabold tracking-[-0.055em]"
+				>
+					{field.title}
+				</h2>
+			</div>
+			<p class="text-secondary text-lg leading-relaxed lg:col-span-6">{field.lead}</p>
+		</header>
+
+		<blockquote class="border-accent mt-12 border-l-2 pl-5 sm:mt-16 sm:pl-6">
+			<p class="text-primary max-w-[48ch] text-xl leading-snug font-semibold tracking-[-0.03em] sm:text-2xl">
+				“{field.quote}”
+			</p>
+		</blockquote>
+
+		<div class="mt-12">
+			<h3 class="text-primary text-lg font-extrabold tracking-[-0.03em]">{field.watchTitle}</h3>
+			<ul class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+				{
+					field.signals.map((signal) => (
+						<li class="border-border bg-background rounded-2xl border p-4 sm:p-5">
+							<h4 class="text-primary text-sm font-extrabold tracking-[-0.02em] sm:text-base">{signal.title}</h4>
+							<p class="text-secondary mt-2 text-sm leading-relaxed">{signal.text}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>

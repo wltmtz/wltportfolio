@@ -1,0 +1,51 @@
+---
+import { deliveryPointData } from '../../data/delivery-point';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { research } = deliveryPointData;
+---
+
+<section class="border-border border-t bg-white py-20 sm:py-24 lg:py-32" aria-labelledby="delivery-research-title">
+	<div class="site-container">
+		<header class="max-w-[52rem]">
+			<p class="text-accent-strong font-mono text-xs font-bold tracking-[0.16em] uppercase sm:text-sm">
+				{research.eyebrow}
+			</p>
+			<h2
+				id="delivery-research-title"
+				class="text-primary mt-3 text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[0.98] font-extrabold tracking-[-0.055em]"
+			>
+				{research.title}
+			</h2>
+			<p class="text-secondary mt-5 max-w-[62ch] text-lg leading-relaxed">{research.lead}</p>
+		</header>
+
+		<figure class="border-border mx-auto mt-12 max-w-4xl overflow-hidden rounded-[1.75rem] border lg:mt-16">
+			<img
+				src={`${base}/${research.image}`}
+				alt={research.imageAlt}
+				width={research.imageWidth}
+				height={research.imageHeight}
+				loading="lazy"
+				decoding="async"
+				class="h-auto w-full"
+			/>
+		</figure>
+
+		<div class="mt-12 lg:mt-16">
+			<h3 class="text-primary text-[clamp(1.6rem,2.6vw,2rem)] leading-[1.05] font-extrabold tracking-[-0.04em]">
+				{research.findingsTitle}
+			</h3>
+			<ul class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
+				{
+					research.findings.map((finding) => (
+						<li class="border-border bg-background rounded-[1.5rem] border p-6 sm:p-7">
+							<h4 class="text-primary text-lg font-extrabold tracking-[-0.03em]">{finding.title}</h4>
+							<p class="text-secondary mt-3 text-base leading-relaxed">{finding.text}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>
